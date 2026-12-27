@@ -1,0 +1,55 @@
+NVM = lets you install and manage Node.js versions.
+Node.js	= Runs JavaScript outside the browser (~python)
+npm	= Installs and manages JavaScript packages (~pip)
+Vite = Development tool that starts your frontend server and bundles your application 
+
+
+#install nvm 
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.7/install.sh | bash
+source ~/.bashrc
+
+#install node.js
+nvm install --lts (install node.js and npm comes with it)
+nvm use --lts (use latest node.js version)
+
+#install vite
+npm create vite@latest . -- --template react  (creates the React project using Vite)
+npm install #install the vite dependncies (based on the package.json)
+
+#npm run dev #locates dev inpackage.json (ie. vite) and runs it (ie. opens the frontend in the browser)
+
+
+#react terminology
+-props = props (short for properties) are how you pass data from one component to another
+- react allows jsx to be used in javascript function s (called component) - use .jsx extension for this
+JavaScript: Variables, functions, loops, logic, API calls.
+-HTML is the static markup language browsers read, 
+while JSX is a JavaScript syntax extension used in
+ React that looks like HTML but compiles into JavaScript function calls.
+-React is the engine, and JSX is the language you write in to tell that engine what to render.
+
+JSX: HTML-like syntax for describing what appears on the screen.
+
+
+
+React features: Components, props, state (useState), effects (useEffect), etc.
+
+
+
+App.css
+
+. = className
+# = id
+
+Native CSS Nesting = &:
+
+var(--accent) = pulls theme colors defined in index.css
+
+
+usestate = rerenders component usestate was defined in (ie reruns it) when the state variable changes via the state function
+useffect = after component has finished rendering, run supplied function if any of the variables in the provided array change
+
+<div> is a plain layout box with no built-in meaning (ac container)
+<section> is a semantic tag that groups related content under a shared topic
+functionality = no difference
+

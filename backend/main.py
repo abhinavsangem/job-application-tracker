@@ -3,11 +3,14 @@ from contextlib import asynccontextmanager
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException, Query
+from fastapi.middleware.cors import CORSMiddleware
+
 from sqlmodel import Field, Session, SQLModel, \
 select
 
 from db_operations import custom_create_engine, \
 create_db, create_table, database_url
+
 
 from models import JobsInsert, Jobs, JobsUpdate
 
@@ -56,6 +59,30 @@ async def create_db_tables(app: FastAPI):
 
 app = FastAPI(lifespan=create_db_tables)
 
+# this section allows frontend to talk to fastapi backend
+origins = [
+    "http://localhost:5173",
+    # Add more origins here
+]
+
+# * = all
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins, #Which frontend origins are allowed to access your backend
+    allow_credentials=True, #Allows credentials such as cookies to be included in cross-origin requests . cookie is a small name=value note 
+    #(like session_id=abc123) that your backend hands to the browser, and the browser automatically 
+    # #clips it onto future requests so the server remembers who you are. 
+    # allow_credentials=True Tells the browser it is allowed to send those 
+    # login details with cross-origin requests and lets your frontend JavaScript 
+    # actually read the response when credentials are included.
+
+    allow_methods=["*"], #Which HTTP methods are allowed (GET, POST, PUT, DELETE, etc.)
+    allow_headers=["*"], #Which request headers are allowed. Every HTTP request carries extra 
+    #label-value pairs called headers (metadata about the request) eg. 
+    # Content-Type = json when sending json in a put request
+)
+
+
 
 #yield session object to be used in the FastAPI endpoints
 #since we are using a context manager it automatically handles cleanup of session
@@ -102,9 +129,9 @@ def create_job(job: JobsInsert, session: SessionDep):
 #create_job(j, Session(new_db_engine))
 
 
-#view jobs in table (up to 20)
+#view jobs in table (up to 50)
 @app.get("/jobs/") 
-def view_jobs(session: SessionDep, limit: Annotated[int, Query(le=20)] = 20):
+def view_jobs(session: SessionDep, limit: Annotated[int, Query(le=50)] = 50):
     try:
         jobs = session.exec(
             select(Jobs)
