@@ -82,11 +82,32 @@ const JobsList = () => {
 
       <section id="list-jobs">
         <h2>View Jobs</h2>
-        <ul>
-          {jobs.map((job, index) => (
-            <li key={index}>{job.id}|{job.role}|{job.company}</li>
-          ))}
-        </ul>
+        <table className = "job-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Role</th>
+              <th>Company</th>
+              <th>Status</th>
+              <th>Salary</th>
+              <th>Description</th>
+              <th>Closing</th>
+            </tr>
+          </thead>
+          <tbody>
+            {jobs.map((job, index) => (
+              <tr key={index}>
+                <td>{job.id}</td>
+                <td>{job.role}</td>
+                <td>{job.company}</td>
+                <td>{job.status}</td>
+                <td>{job.salary}</td>
+                <td>{job.description}</td>
+                <td>{job.closing}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </section>
     </div>
   );
