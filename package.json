@@ -1,0 +1,11 @@
+{
+  "scripts": {
+    "dev": "concurrently \"npm run frontend\" \"npm run backend\" \"npm run db\"",
+    "frontend": "cd frontend && npm run dev",
+    "backend": "cd backend && uv run fastapi dev",
+    "db": "sudo service postgresql start"  
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0" 
+  }
+}
