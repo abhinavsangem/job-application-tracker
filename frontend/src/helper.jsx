@@ -5,9 +5,9 @@ const AddFields = ({job, setJob, submit, error}) => {
                 <h2>Add Job</h2>
                 <div className="form-field">
                     {/* the htmlFor tells the browser, "this text label belongs to that exact box", when you click on the label, it will focus on corresponding id input box */}
-                    <label htmlFor="role">Role</label> 
+                    <label htmlFor="add-role">Role</label> 
                     <input
-                        id = "role"
+                        id = "add-role"
                         type="text"
                         value={job.role}
                         onChange={(e) => setJob.role(e.target.value)}
@@ -15,9 +15,9 @@ const AddFields = ({job, setJob, submit, error}) => {
                     />
                 </div>
                 <div className="form-field">
-                    <label htmlFor="company">Company</label>
+                    <label htmlFor="add-company">Company</label>
                     <input
-                        id = "company"
+                        id = "add-company"
                         type="text"
                         value={job.company}
                         onChange={(e) => setJob.company(e.target.value)}
@@ -25,9 +25,9 @@ const AddFields = ({job, setJob, submit, error}) => {
                     />
                 </div>
                 <div className="form-field">
-                    <label htmlFor="status">Status</label>
+                    <label htmlFor="add-status">Status</label>
                     <select
-                        id="status"
+                        id="add-status"
                         type="text"
                         value={job.status} 
                         onChange={(e) => setJob.status(e.target.value)}
@@ -39,9 +39,9 @@ const AddFields = ({job, setJob, submit, error}) => {
                     </select>
                 </div>
                 <div className="form-field">
-                    <label htmlFor="salary">Salary</label>
+                    <label htmlFor="add-salary">Salary</label>
                     <input
-                        id = "salary"
+                        id = "add-salary"
                         type="number"
                         value={job.salary}
                         onChange={(e) => setJob.salary(e.target.value)}
@@ -49,9 +49,9 @@ const AddFields = ({job, setJob, submit, error}) => {
                     />
                 </div>
                 <div className="form-field">
-                    <label htmlFor="description">Description</label>
+                    <label htmlFor="add-description">Description</label>
                     <input
-                        id = "description"
+                        id = "add-description"
                         type="text"
                         value={job.description}
                         onChange={(e) => setJob.description(e.target.value)}
@@ -59,9 +59,9 @@ const AddFields = ({job, setJob, submit, error}) => {
                     />
                 </div>
                 <div className="form-field">
-                    <label htmlFor="closing-date">Closing Date</label>
+                    <label htmlFor="add-closing-date">Closing Date</label>
                     <input
-                        id = "closing-date"
+                        id = "add-closing-date"
                         type="date"
                         value={job.closing}
                         onChange={(e) => setJob.closing(e.target.value)}
@@ -86,9 +86,9 @@ export const DeleteFields = ({id, setJobId, submit, error}) => {
             <form onSubmit={submit}>
                 <h2>Delete Job</h2>
                 <div className="form-field">
-                    <label htmlFor="Id">Id</label>
+                    <label htmlFor="delete-Id">Id</label>
                     <input
-                        id = "Id"
+                        id = "delete-Id"
                         type="number"
                         value={id}
                         onChange={(e) => setJobId(e.target.value)}
@@ -113,9 +113,9 @@ export const UpdateFields = ({id, setJobId, job, setJob, submit, error}) => {
             <form onSubmit={submit}>
                 <h2>Update Job</h2>
                 <div className="form-field">
-                    <label htmlFor="Id">Id</label>
+                    <label htmlFor="update-Id">Id</label>
                     <input
-                        id = "Id"
+                        id = "update-Id"
                         type="number"
                         value={id}
                         onChange={(e) => setJobId(e.target.value)}
@@ -124,9 +124,9 @@ export const UpdateFields = ({id, setJobId, job, setJob, submit, error}) => {
                 </div>
                 <div className="form-field">
                     {/* the htmlFor tells the browser, "this text label belongs to that exact box", when you click on the label, it will focus on corresponding id input box */}
-                    <label htmlFor="role">Role</label> 
+                    <label htmlFor="update-role">Role</label> 
                     <input
-                        id = "role"
+                        id = "update-role"
                         type="text"
                         value={job.role}
                         onChange={(e) => setJob.role(e.target.value)}
@@ -134,9 +134,9 @@ export const UpdateFields = ({id, setJobId, job, setJob, submit, error}) => {
                     />
                 </div>
                 <div className="form-field">
-                    <label htmlFor="company">Company</label>
+                    <label htmlFor="update-company">Company</label>
                     <input
-                        id = "company"
+                        id = "update-company"
                         type="text"
                         value={job.company}
                         onChange={(e) => setJob.company(e.target.value)}
@@ -144,9 +144,9 @@ export const UpdateFields = ({id, setJobId, job, setJob, submit, error}) => {
                     />
                 </div>
                 <div className="form-field">
-                    <label htmlFor="status">Status</label>
+                    <label htmlFor="update-status">Status</label>
                     <select
-                        id="status"
+                        id="update-status"
                         type="text"
                         value={job.status} 
                         onChange={(e) => setJob.status(e.target.value)}
@@ -158,9 +158,9 @@ export const UpdateFields = ({id, setJobId, job, setJob, submit, error}) => {
                     </select>
                 </div>
                 <div className="form-field">
-                    <label htmlFor="salary">Salary</label>
+                    <label htmlFor="update-salary">Salary</label>
                     <input
-                        id = "salary"
+                        id = "update-salary"
                         type="number"
                         value={job.salary}
                         onChange={(e) => setJob.salary(e.target.value)}
@@ -168,9 +168,9 @@ export const UpdateFields = ({id, setJobId, job, setJob, submit, error}) => {
                     />
                 </div>
                 <div className="form-field">
-                    <label htmlFor="description">Description</label>
+                    <label htmlFor="update-description">Description</label>
                     <input
-                        id = "description"
+                        id = "update-description"
                         type="text"
                         value={job.description}
                         onChange={(e) => setJob.description(e.target.value)}
@@ -178,9 +178,9 @@ export const UpdateFields = ({id, setJobId, job, setJob, submit, error}) => {
                     />
                 </div>
                 <div className="form-field">
-                    <label htmlFor="closing-date">Closing Date</label>
+                    <label htmlFor="update-closing-date">Closing Date</label>
                     <input
-                        id = "closing-date"
+                        id = "update-closing-date"
                         type="date"
                         value={job.closing}
                         onChange={(e) => setJob.closing(e.target.value)}

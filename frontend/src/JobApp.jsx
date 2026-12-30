@@ -12,18 +12,6 @@ function App() {
                 <h2>An app to update and view job applications</h2>
             </header>
 
-            {/* <div className = "main">
-                <section id="input-jobs">
-                    <AddFields cName="update-jobs" description="Add Job" />
-                    <UpdateFields cName="update-jobs" description="Update Job" />
-                    <DeleteFields cName="update-jobs" description="Delete Job" />
-                </section>
-                
-                <section id="list-jobs">
-                    <h2>View Jobs</h2>
-                </section>
-            </div>  */}
-
             <JobsList/>
         </>
     )

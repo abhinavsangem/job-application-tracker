@@ -25,9 +25,9 @@ const JobsList = () => {
   };
 
   const addJob = async (jobInfo) => {
-    try {
+    try { //await = wait till im done before moving on
       await api.post('/jobs', jobInfo);
-      fetchJobs();  // Refresh the list after adding a job
+      await fetchJobs();  // Refresh the list after adding a job. await is used twice to ensure its posted and fully refresed (SEQUENTIALLY) before exiting function
     } catch (error) {
         if (error.response) {
           return JSON.stringify(error.response.data); // Return the error message to the caller (fastapi side error eg 4xx/5xx server side error)
@@ -42,7 +42,7 @@ const JobsList = () => {
   const updateJob = async (jobId, jobInfo) => {
     try {
       await api.patch(`/jobs/${jobId}`, jobInfo);
-      fetchJobs();  // Refresh the list after updating a job
+      await fetchJobs();  // Refresh the list after updating a job
     } catch (error) {
         if (error.response) {
           return JSON.stringify(error.response.data) // Return the error message to the caller (error returned as a dict so we need to convert to string)
@@ -56,7 +56,7 @@ const JobsList = () => {
     const deleteJob = async (jobId) => {
       try {
         await api.delete(`/jobs/${jobId}`);
-        fetchJobs();  // Refresh the list after updating a job
+        await fetchJobs();  // Refresh the list after updating a job
       } catch (error) {
           if (error.response) {
             return JSON.stringify(error.response.data) // Return the error message to the caller (error returned as a dict so we need to convert to string)
