@@ -9,15 +9,16 @@ const AddJobsForm = ({ addJob }) => {
     const [JobStatus, setJobStatus] = useState('Applied');
     const [JobSalary, setJobSalary] = useState('');
     const [JobDescription, setJobDescription] = useState('');
-    const [JobClosing, setJobClosing] = useState('');
+    const [JobClosing, setJobClosing] = useState(''); //we cannot use useState(null) here since typing into the box and deleting it will make it '' not null
 
+    // this ensures empty field = passed as null to backend rather than empty string
     const jobInfo = {
-        role: JobRole,
-        company: JobCompany,
-        status: JobStatus,
-        salary: JobSalary,
-        description: JobDescription,
-        closing: JobClosing
+        role: JobRole || null,
+        company: JobCompany || null,
+        status: JobStatus || null,
+        salary: JobSalary || null,
+        description: JobDescription || null,
+        closing: JobClosing || null
     };
 
     const setJobInfo = {
@@ -32,7 +33,7 @@ const AddJobsForm = ({ addJob }) => {
 
     const handleSubmit = async (event) => {
         event.preventDefault();
-        if (JobRole && JobDescription) {   
+        if (JobRole && JobDescription) {   //needs status, role and desc (status is already provided)
             //addJob(jobInfo);
             console.log("Job Info: ", jobInfo); //this wont interfere in the react output, only shows in the console
 
@@ -64,7 +65,7 @@ const AddJobsForm = ({ addJob }) => {
         }
 
         else {
-            setError("You have not supplied appropriate values in the frontend"); //frontend issue
+            setError("You have not supplied appropriate values in the frontend - (Role, Description) must be provided"); //frontend issue
         }
         
     };

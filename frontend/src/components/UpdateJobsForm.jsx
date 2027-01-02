@@ -11,14 +11,27 @@ const UpdateJobsForm = ({ updateJob }) => {
     const [JobDescription, setJobDescription] = useState('');
     const [JobClosing, setJobClosing] = useState('');
 
+    // const jobInfo = {
+    //     role: JobRole || null,
+    //     company: JobCompany || null,
+    //     status: JobStatus || null,
+    //     salary: JobSalary || null,
+    //     description: JobDescription || null,
+    //     closing: JobClosing || null
+    // };
+
+
+    //  • If the left side is truthy (like "Software Engineer"), && returns the right side: { role: "Software Engineer" }.
+    // • If the left side is falsy (like "", null, undefined, or 0), && stops immediately and returns that falsy value (e.g., "" or null)
+    // the ... unpacks the resulting object { role: "Software Engineer" } -> role: "Software Engineer" 
     const jobInfo = {
-        role: JobRole,
-        company: JobCompany,
-        status: JobStatus,
-        salary: JobSalary,
-        description: JobDescription,
-        closing: JobClosing
-    };
+        ...(JobRole && { role: JobRole }), 
+        ...(JobCompany && { company: JobCompany }),
+        ...(JobStatus && { status: JobStatus }),
+        ...(JobSalary && { salary: JobSalary }),
+        ...(JobDescription && { description: JobDescription }),
+        ...(JobClosing && { closing: JobClosing })
+    }; //this will only keep the truthy values and remove the falsy ones (eg empty string, None, 0 etc). This is important because we want to only update the fields that the user has provided and not overwrite existing values with empty strings or None.   
 
     const setJobInfo = {
         role: setJobRole,
@@ -32,7 +45,7 @@ const UpdateJobsForm = ({ updateJob }) => {
 
     const handleSubmit = async(event) => {
         event.preventDefault();
-        if (JobId) {    //user must provide at least the job id to update a job
+        if (JobId) {    //user must provide at least the job id and role and descrition to update a job (status already given)
             //addJob(jobInfo);
             console.log("Job Info: ", jobInfo); //this wont interfere in the react output, only shows in the console
 
@@ -44,7 +57,7 @@ const UpdateJobsForm = ({ updateJob }) => {
             // }
 
 
-            const val = await updateJob(jobInfo); //use await to pause the execution of handlesubmit and wait till it capture the actual return val of addjob rather than just a promise object (ie. fullfilled/pending/rejected etc) and WAIT FOR IT to actually get the value befreo moving on to the if statement. 
+            const val = await updateJob(JobId, jobInfo); //use await to pause the execution of handlesubmit and wait till it capture the actual return val of addjob rather than just a promise object (ie. fullfilled/pending/rejected etc) and WAIT FOR IT to actually get the value befreo moving on to the if statement. 
             // async functions (eg updateJob) should be awaited to capture its actual value and not just a promise
             // handlesubmit will be paused at that line and the remaining code in the main file will keep running. handlesubmit only resumes when the await finishes running.
             // if a function (eg func1) contains 'await func2' then
@@ -63,7 +76,7 @@ const UpdateJobsForm = ({ updateJob }) => {
         //else print a message eg cannot submit
         }
         else {  
-            setError("You have not supplied appropriate values in the frontend"); //frontend issue
+            setError("You have not supplied appropriate values in the frontend - (Id) must be provided"); //frontend issue
         }
         //ELSE??? cannot submit form??
     };

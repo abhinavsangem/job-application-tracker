@@ -107,10 +107,13 @@ def create_job(job: JobsInsert, session: SessionDep):
         return db_job
 
     except IntegrityError as error: #raised by db/sql alchemy
+        print('this is the error', error.orig.args[0])
         raise_integrity_error(error)
 
     except Exception as error:
         session.rollback()
+        print('this is the error', error.orig.args[0])
+
         print("Error inserting into Jobs table:", error)
         raise
 
@@ -155,7 +158,7 @@ def update_job(job_id: int, job: JobsUpdate, session: SessionDep) -> dict:
         db_job = session.get(Jobs, job_id) #get job in db to update
         if not db_job:
             raise HTTPException(status_code=404, detail="Job not found")
-        job_data = job.model_dump(exclude_unset=True) #user passes in only the fields they want to update (excluding defaults) -> this returns a dict
+        job_data = job.model_dump(exclude_unset=True) #False = it will resort to th efault values in jobsUpdate if NO value is provided (if None is explicitly provided, that still counts as something being provided and wont resort to the default). True = exactly what the user specified   -> this returns a dict
         db_job.sqlmodel_update(job_data) #update db value with new value
         session.add(db_job)
         session.commit()

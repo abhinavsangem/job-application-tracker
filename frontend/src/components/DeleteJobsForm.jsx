@@ -39,7 +39,7 @@ const DeleteJobsForm = ({ deleteJob }) => {
             //Object.values(setJobInfo).forEach(val => val('')); // this is equivalent to setJobRole('') setJobCompany('') etc.
         //else print a message eg cannot submit
         else {
-            setError("You have not supplied the id to delete in the frontend"); //frontend issue
+            setError("You have not supplied appropriate values in the frontend - (Id) must be provided"); //frontend issue
         }
         //ELSE??? cannot submit form??
     };
